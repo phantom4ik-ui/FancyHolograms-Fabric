@@ -1,122 +1,122 @@
 <div align="center">
 
-<img src="images/banner.png" alt="FancyHolograms Fabric Banner" width="100%"/>
+<img src="images/banner.png" alt="Баннер FancyHolograms Fabric" width="100%"/>
 
-# ✨ FancyHolograms for Fabric (Minecraft 26.3)
+# ✨ FancyHolograms для Fabric (Minecraft 26.3)
 
-**Simple, lightweight, packet-based Display Entity holograms — complete 1:1 port of FancyHolograms 2.13.0 to Fabric 26.3.**
+**Простой, лёгкий и быстрый мод на пакетные голограммы на базе Display-сущностей — полный 1:1 порт FancyHolograms 2.13.0 на Fabric 26.3.**
 
 [![Minecraft](https://img.shields.io/badge/Minecraft-26.3-62B47A?style=for-the-badge&logo=minecraft&logoColor=white)](https://fabricmc.net/)
 [![Fabric Loader](https://img.shields.io/badge/Fabric%20Loader-0.20.1+-DBD0B4?style=for-the-badge)](https://fabricmc.net/)
 [![Fabric API](https://img.shields.io/badge/Fabric%20API-0.170.0+26.3-1E88E5?style=for-the-badge)](https://modrinth.com/mod/fabric-api)
 [![Java](https://img.shields.io/badge/Java-25-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)](https://adoptium.net/)
-[![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=for-the-badge)](LICENSE)
+[![Лицензия](https://img.shields.io/badge/Лицензия-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
 
-## 🌟 Overview
+## 🌟 О моде
 
-**FancyHolograms-Fabric** is a full, native Fabric port of [FancyHolograms 2.13.0](https://github.com/FancyMcPlugins/FancyHolograms) built specifically for **Minecraft 26.3** (unobfuscated Mojang classes, Java 25, Fabric Loom 1.20.2).
+**FancyHolograms-Fabric** — это полноценный нативный порт плагина [FancyHolograms 2.13.0](https://github.com/FancyMcPlugins/FancyHolograms) на **Fabric** специально для **Minecraft 26.3** (необфусцированные классы Mojang, Java 25, Fabric Loom 1.20.2).
 
-Unlike traditional hologram mods that spawn real world entities, FancyHolograms sends **pure client-side Display Entity packets** (`TextDisplay`, `ItemDisplay`, `BlockDisplay`) directly to viewers:
+В отличие от обычных модов на голограммы, которые спавнят реальные сущности в мире, FancyHolograms отправляет **чистые клиентские пакеты Display-сущностей** (`TextDisplay`, `ItemDisplay`, `BlockDisplay`) напрямую игрокам:
 
-- ⚡ **Zero World Entity Overhead** — holograms are never added to chunks or ticked by the world engine.
-- 🖥️ **Server-Side Only** — players join with a vanilla client; no client mod installation required (also works in singleplayer & LAN!).
-- 🎨 **Rich Text Formatting Built-In** — full support for **MiniMessage** tags (`<red>`, `<#RRGGBB>`, `<gradient:#ff0000:#00ff00>`, `<rainbow>`, `<b>`, `<i>`, `<u>`, `<st>`, `<obf>`, `<click:...>`, `<hover:...>`) AND **Legacy codes** (`&a`, `§l`, `&#RRGGBB`, `&x&R&R&G&G&B&B`).
-- 🔄 **Dynamic Per-Player Placeholders** — built-in placeholders (`%player_name%`, `%online%`, `%max_players%`, `%tps%`, `%mspt%`, `%ping%`, `%world%`, `%player_health%`, `%player_level%`, etc.) plus automatic soft-hook into **Patbox's Text Placeholder API** if installed.
-- 📁 **100% Paper `holograms.yml` Compatible** — uses the exact FancyHolograms v2 YAML format (`config/fancyholograms/holograms.yml`) and maps Paper world names (`world`, `world_nether`, `world_the_end`) seamlessly to Minecraft dimensions (`minecraft:overworld`, `minecraft:the_nether`, `minecraft:the_end`).
-- 🔁 **Built-In DecentHolograms Converter** — migrate existing holograms directly with `/fancyholograms convert DecentHolograms *`.
-- 🔐 **Native Fabric Permission API v1** — works with LuckPerms and permission mods out of the box, with automatic OP fallback.
-- 🌐 **Full 2.13.0 Feature Parity** — client world-load detection, locale-change auto-refresh, per-player text caching, `Visibility` modes (`ALL`, `PERMISSION_REQUIRED`, `MANUAL`), Bedrock/Floodgate feature flag, and complete Developer Event API.
+- ⚡ **Нулевая нагрузка на мир** — голограммы не добавляются в чанки и не тикаются игровым движком.
+- 🖥️ **Только серверная сторона** — игроки могут заходить с обычного ванильного клиента без установки мода (также работает в одиночной игре и по локальной сети!).
+- 🎨 **Встроенное богатое форматирование текста** — полная поддержка тегов **MiniMessage** (`<red>`, `<#RRGGBB>`, `<gradient:#ff0000:#00ff00>`, `<rainbow>`, `<b>`, `<i>`, `<u>`, `<st>`, `<obf>`, `<click:...>`, `<hover:...>`) и **Legacy-кодов** (`&a`, `§l`, `&#RRGGBB`, `&x&R&R&G&G&B&B`).
+- 🔄 **Динамические плейсхолдеры для каждого игрока** — встроенные плейсхолдеры (`%player_name%`, `%online%`, `%max_players%`, `%tps%`, `%mspt%`, `%ping%`, `%world%`, `%player_health%`, `%player_level%` и др.), а также автоматическая интеграция с **Text Placeholder API**, если мод установлен.
+- 📁 **100% совместимость с `holograms.yml` из Paper** — используется точный формат FancyHolograms v2 (`config/fancyholograms/holograms.yml`), а названия миров Paper (`world`, `world_nether`, `world_the_end`) автоматически сопоставляются с измерениями Minecraft (`minecraft:overworld`, `minecraft:the_nether`, `minecraft:the_end`).
+- 🔁 **Встроенный конвертер из DecentHolograms** — переносите готовые голограммы одной командой `/fancyholograms convert DecentHolograms *`.
+- 🔐 **Нативный Fabric Permission API v1** — работает из коробки с LuckPerms и другими модами на права, с автоматическим откатом на права OP.
+- 🌐 **Полный паритет с версией 2.13.0** — отслеживание загрузки мира клиентом, автообновление при смене языка клиента, кэширование текста на игрока, режимы видимости (`ALL`, `PERMISSION_REQUIRED`, `MANUAL`), флаг отключения для Bedrock/Floodgate-игроков и полноценный Developer Event API.
 
 ---
 
-## 📸 Showcase
+## 📸 Примеры работы
 
 <div align="center">
-  <img src="images/screenshots/example1.jpeg" width="48%" alt="FancyHolograms Example 1"/>
-  <img src="images/screenshots/example2.jpeg" width="48%" alt="FancyHolograms Example 2"/>
+  <img src="images/screenshots/example1.jpeg" width="48%" alt="Пример FancyHolograms 1"/>
+  <img src="images/screenshots/example2.jpeg" width="48%" alt="Пример FancyHolograms 2"/>
   <br/>
-  <img src="images/screenshots/example3.jpeg" width="48%" alt="FancyHolograms Example 3"/>
-  <img src="images/screenshots/example4.jpeg" width="48%" alt="FancyHolograms Example 4"/>
+  <img src="images/screenshots/example3.jpeg" width="48%" alt="Пример FancyHolograms 3"/>
+  <img src="images/screenshots/example4.jpeg" width="48%" alt="Пример FancyHolograms 4"/>
 </div>
 
 ---
 
-## 📦 Installation
+## 📦 Установка
 
-1. Install **Minecraft 26.3** with **Fabric Loader 0.20.1+** and **Java 25**.
-2. Install **Fabric API** (`0.170.0+26.3` or newer).
-3. Download `FancyHolograms-Fabric-2.13.0+mc26.3.jar` from the [**Releases**](../../releases) page.
-4. Drop the JAR into your server's (or client's) `mods/` folder and start the server.
-5. Configuration and holograms are stored in `config/fancyholograms/`.
+1. Установите **Minecraft 26.3** с **Fabric Loader 0.20.1+** и **Java 25**.
+2. Установите **Fabric API** (`0.170.0+26.3` или новее).
+3. Скачайте `FancyHolograms-Fabric-2.13.0+mc26.3.jar` со страницы [**Releases**](../../releases).
+4. Поместите JAR-файл в папку `mods/` вашего сервера (или клиента) и запустите игру.
+5. Конфигурация и данные голограмм сохраняются в папке `config/fancyholograms/`.
 
-> SnakeYAML is bundled inside the mod JAR via Fabric Jar-in-Jar — no extra library mods are needed!
+> Библиотека SnakeYAML уже встроена внутрь JAR-файла через Fabric Jar-in-Jar — никаких дополнительных библиотек устанавливать не нужно!
 
 ---
 
-## ⌨️ Commands
+## ⌨️ Команды
 
-### Main Command: `/hologram`
-**Aliases:** `/holograms`, `/holo`, `/fholo`
+### Основная команда: `/hologram`
+**Алиасы:** `/holograms`, `/holo`, `/fholo`
 
-| Command | Description |
+| Команда | Описание |
 | :--- | :--- |
-| `/hologram help` | Displays all available commands |
-| `/hologram list [page]` | Lists all persistent holograms with click-to-teleport |
-| `/hologram nearby <range>` | Finds all holograms within `<range>` blocks |
-| `/hologram info <name>` | Shows detailed properties of a hologram |
-| `/hologram teleport <name>` | Teleports you to a hologram |
-| `/hologram create <text\|item\|block> <name>` | Creates a new hologram at your location |
-| `/hologram remove <name>` | Permanently deletes a hologram |
-| `/hologram copy <name> <newName>` | Clones a hologram to your location |
+| `/hologram help` | Показать список всех доступных команд |
+| `/hologram list [страница]` | Список всех сохранённых голограмм с кликом для телепортации |
+| `/hologram nearby <радиус>` | Найти все голограммы в указанном радиусе блоков |
+| `/hologram info <имя>` | Показать подробную информацию о голограмме |
+| `/hologram teleport <имя>` | Телепортироваться к голограмме |
+| `/hologram create <text\|item\|block> <имя>` | Создать новую голограмму на вашей позиции |
+| `/hologram remove <имя>` | Полностью удалить голограмму |
+| `/hologram copy <имя> <новое_имя>` | Скопировать голограмму на вашу позицию |
 
-### Editing Commands: `/hologram edit <name> ...`
+### Редактирование: `/hologram edit <имя> ...`
 
-| Category | Subcommand | Description |
+| Категория | Подкоманда | Описание |
 | :--- | :--- | :--- |
-| **Position** | `moveHere` / `position` | Moves the hologram to your position |
-| | `center` | Centers the hologram on its current block (`x.5 / z.5`) |
-| | `moveTo <x> <y> <z> [yaw] [pitch]` | Moves to exact or relative coords (`~` = hologram, `~~` = player) |
-| | `rotate <degrees>` | Rotates yaw (supports `~` and `~~`) |
-| | `rotatepitch <degrees>` | Rotates pitch (supports `~` and `~~`) |
-| **Display** | `billboard <fixed\|vertical\|horizontal\|center>` | Sets display billboard constraint |
-| | `scale <x> [y] [z]` | Uniform or per-axis scaling |
-| | `translate <x> [y] [z]` | Sets 3D translation offset |
-| | `shadowRadius <value>` | Sets shadow radius |
-| | `shadowStrength <value>` | Sets shadow strength |
-| | `brightness <block\|sky> <0-15>` | Overrides block or sky light level |
-| | `visibility <ALL\|PERMISSION_REQUIRED\|MANUAL>` | Configures who can see the hologram |
-| | `visibilityDistance <blocks>` | Sets per-hologram view radius (`<= 0` resets to default) |
-| **Text** | `addLine <text...>` | Appends a new line |
-| | `setLine <line> <text...>` | Replaces an existing line (1-indexed) |
-| | `removeLine <line>` | Removes a line (1-indexed) |
-| | `insertBefore <line> <text...>` | Inserts a line before `<line>` |
-| | `insertAfter <line> <text...>` | Inserts a line after `<line>` |
-| | `background <color\|transparent\|reset\|#RRGGBB\|#AARRGGBB>` | Sets background color |
-| | `textShadow <true\|false>` | Toggles text drop shadow |
-| | `textAlignment <center\|left\|right>` | Sets horizontal alignment |
-| | `seeThrough <true\|false>` | Toggles visibility through blocks |
-| | `updateTextInterval <never\|500\|5s\|1m>` | Sets placeholder refresh interval |
-| **Block** | `block <block_id>` | Sets displayed block (`diamond_block`, `minecraft:oak_log`, `GRASS_BLOCK`) |
-| **Item** | `item [item_id]` | Uses held main-hand item (preserving full data components) or item ID |
+| **Позиция** | `moveHere` / `position` | Переместить голограмму на вашу текущую позицию |
+| | `center` | Отцентрировать голограмму по центру блока (`x.5 / z.5`) |
+| | `moveTo <x> <y> <z> [yaw] [pitch]` | Переместить на точные или относительные координаты (`~` — от голограммы, `~~` — от игрока) |
+| | `rotate <градусы>` | Повернуть по горизонтали — yaw (поддерживает `~` и `~~`) |
+| | `rotatepitch <градусы>` | Повернуть по вертикали — pitch (поддерживает `~` и `~~`) |
+| **Отображение** | `billboard <fixed\|vertical\|horizontal\|center>` | Задать режим поворота к игроку (billboard) |
+| | `scale <x> [y] [z]` | Изменить масштаб (одно число для всех осей или по каждой оси отдельно) |
+| | `translate <x> [y] [z]` | Задать 3D-смещение отображения |
+| | `shadowRadius <значение>` | Изменить радиус тени |
+| | `shadowStrength <значение>` | Изменить насыщенность тени |
+| | `brightness <block\|sky> <0-15>` | Переопределить уровень освещённости (блочный или небесный свет) |
+| | `visibility <ALL\|PERMISSION_REQUIRED\|MANUAL>` | Настроить режим видимости голограммы |
+| | `visibilityDistance <блоки>` | Задать дальность видимости (`<= 0` сбрасывает на значение по умолчанию) |
+| **Текст** | `addLine <текст...>` | Добавить новую строку в конец |
+| | `setLine <номер> <текст...>` | Заменить существующую строку (нумерация с 1) |
+| | `removeLine <номер>` | Удалить строку по номеру (нумерация с 1) |
+| | `insertBefore <номер> <текст...>` | Вставить строку перед указанной |
+| | `insertAfter <номер> <текст...>` | Вставить строку после указанной |
+| | `background <цвет\|transparent\|reset\|#RRGGBB\|#AARRGGBB>` | Изменить цвет фона текстовой голограммы |
+| | `textShadow <true\|false>` | Включить или отключить тень у текста |
+| | `textAlignment <center\|left\|right>` | Задать выравнивание текста |
+| | `seeThrough <true\|false>` | Включить или отключить отображение текста сквозь блоки |
+| | `updateTextInterval <never\|500\|5s\|1m>` | Задать интервал обновления плейсхолдеров |
+| **Блок** | `block <id_блока>` | Задать отображаемый блок (`diamond_block`, `minecraft:oak_log`, `GRASS_BLOCK`) |
+| **Предмет** | `item [id_предмета]` | Взять предмет из основной руки (со всеми компонентами) или задать по ID |
 
-### Admin Command: `/fancyholograms`
+### Администрирование: `/fancyholograms`
 
-| Command | Description |
+| Команда | Описание |
 | :--- | :--- |
-| `/fancyholograms save` | Forces an immediate save of all persistent holograms |
-| `/fancyholograms reload` | Reloads `config.yml` and all holograms from `holograms.yml` |
-| `/fancyholograms version` | Displays version and loaded hologram count |
-| `/fancyholograms convert <converter> <target> [args...]` | Converts holograms (e.g. `DecentHolograms * --processIcons`) |
+| `/fancyholograms save` | Принудительно сохранить все голограммы на диск |
+| `/fancyholograms reload` | Перезагрузить `config.yml` и все голограммы из `holograms.yml` |
+| `/fancyholograms version` | Показать версию мода и количество загруженных голограмм |
+| `/fancyholograms convert <конвертер> <цель> [аргументы...]` | Конвертировать голограммы (например, `DecentHolograms * --processIcons`) |
 
 ---
 
-## ⚙️ Configuration
+## ⚙️ Конфигурация
 
-Generated at `config/fancyholograms/config.yml`:
+Файл автоматически создаётся по пути `config/fancyholograms/config.yml`:
 
 ```yaml
 config_version: 1
@@ -124,52 +124,52 @@ config_version: 1
 saving:
   autosave:
     enabled: true
-    interval: 15 # minutes
-  save_on_changed: true
+    interval: 15 # интервал автосохранения в минутах
+  save_on_changed: true # сохранять сразу при изменении
 
 logging:
   log_level: INFO
   log_on_world_load: true
   version_notifications: true
 
-visibility_distance: 20
+visibility_distance: 20 # дальность видимости по умолчанию (в блоках)
 register_commands: true
-update_visibility_interval: 100 # ticks
-refresh_holograms_on_locale_change: true
+update_visibility_interval: 100 # интервал проверки видимости (в тиках)
+refresh_holograms_on_locale_change: true # обновлять при смене языка клиента
 
 performance:
-  hologram_update_interval_ms: 1000
-  cache_hologram_text: true
+  hologram_update_interval_ms: 1000 # интервал отправки отложенных обновлений (мс)
+  cache_hologram_text: true # кэширование отформатированного текста на игрока
 ```
 
 ---
 
-## 🧩 Built-In Placeholders
+## 🧩 Встроенные плейсхолдеры
 
-Use these inside any `TEXT` hologram (set `updateTextInterval 1s` for live updates):
+Используйте их в любой текстовой голограмме (для обновления в реальном времени задайте `updateTextInterval 1s`):
 
-| Placeholder | Value |
+| Плейсхолдер | Значение |
 | :--- | :--- |
-| `%player_name%` / `%player%` | Viewer's username |
-| `%player_displayname%` | Viewer's formatted display name |
-| `%player_uuid%` | Viewer's UUID |
-| `%player_world%` / `%world%` | Viewer's current dimension ID |
-| `%player_x%`, `%player_y%`, `%player_z%` | Viewer's coordinates |
-| `%player_ping%` / `%ping%` | Viewer's latency (ms) |
-| `%player_health%` / `%player_max_health%` | Viewer's health |
-| `%player_level%` | Viewer's XP level |
-| `%online%` / `%server_online%` | Current online players |
-| `%max_players%` / `%server_max_players%` | Maximum server slots |
-| `%tps%` / `%server_tps%` | Server TPS |
-| `%mspt%` / `%server_mspt%` | Mean tick time (ms) |
+| `%player_name%` / `%player%` | Никнейм игрока |
+| `%player_displayname%` | Отображаемое имя игрока |
+| `%player_uuid%` | UUID игрока |
+| `%player_world%` / `%world%` | Идентификатор текущего измерения |
+| `%player_x%`, `%player_y%`, `%player_z%` | Координаты игрока |
+| `%player_ping%` / `%ping%` | Пинг игрока (мс) |
+| `%player_health%` / `%player_max_health%` | Текущее / максимальное здоровье |
+| `%player_level%` | Уровень опыта игрока |
+| `%online%` / `%server_online%` | Текущий онлайн сервера |
+| `%max_players%` / `%server_max_players%` | Максимум слотов на сервере |
+| `%tps%` / `%server_tps%` | TPS сервера |
+| `%mspt%` / `%server_mspt%` | Среднее время тика (MSPT) |
 
-*Additionally, if **Text Placeholder API** (`placeholder-api`) is installed, its placeholders are automatically resolved too!*
+*Если на сервере установлен **Text Placeholder API** (`placeholder-api`), его плейсхолдеры также подхватываются автоматически!*
 
 ---
 
-## 👨‍💻 Developer API
+## 👨‍💻 API для разработчиков
 
-Other Fabric mods can create, modify, and listen to holograms programmatically:
+Другие Fabric-моды могут создавать, изменять и перехватывать события голограмм программно:
 
 ```java
 import de.oliver.fancyholograms.api.FancyHologramsPlugin;
@@ -178,25 +178,25 @@ import de.oliver.fancyholograms.api.data.TextHologramData;
 import de.oliver.fancyholograms.api.events.HologramCreateEvent;
 import de.oliver.fancyholograms.api.hologram.Hologram;
 
-// Create a hologram via API
+// Создание голограммы через API
 TextHologramData data = new TextHologramData("welcome", new HologramLocation("minecraft:overworld", 0, 80, 0));
-data.setText(List.of("<gradient:#00c6ff:#0072ff><b>Welcome, %player_name%!</b></gradient>"));
+data.setText(List.of("<gradient:#00c6ff:#0072ff><b>Добро пожаловать, %player_name%!</b></gradient>"));
 data.setPersistent(false);
 
 Hologram holo = FancyHologramsPlugin.get().getHologramManager().create(data);
 FancyHologramsPlugin.get().getHologramManager().addHologram(holo);
 
-// Subscribe to Fabric events
+// Подписка на события Fabric
 HologramCreateEvent.EVENT.register(event -> {
-    // Inspect or cancel via event.setCancelled(true)
+    // Можно проинспектировать или отменить через event.setCancelled(true)
 });
 ```
 
 ---
 
-## 🛠️ Building from Source
+## 🛠️ Сборка из исходников
 
-Requires **Java 25**:
+Требуется **Java 25**:
 
 ```bash
 git clone https://github.com/phantom4ik-ui/FancyHolograms-Fabric.git
@@ -204,13 +204,13 @@ cd FancyHolograms-Fabric
 ./gradlew build
 ```
 
-Built JARs are placed in `build/libs/`.
+Готовые JAR-файлы появятся в папке `build/libs/`.
 
 ---
 
-## 📜 Credits & License
+## 📜 Авторы и лицензия
 
-- **Original Plugin:** [FancyHolograms](https://github.com/FancyMcPlugins/FancyHolograms) by **Oliver (FancyInnovations)** — licensed under **GPL-3.0**.
-- **Fabric 26.3 Port:** [phantom4ik-ui](https://github.com/phantom4ik-ui).
+- **Оригинальный плагин:** [FancyHolograms](https://github.com/FancyMcPlugins/FancyHolograms) от **Oliver (FancyInnovations)** — лицензия **GPL-3.0**.
+- **Порт на Fabric 26.3:** [phantom4ik-ui](https://github.com/phantom4ik-ui).
 
-Licensed under the [GNU General Public License v3.0](LICENSE).
+Распространяется под лицензией [GNU General Public License v3.0](LICENSE).
