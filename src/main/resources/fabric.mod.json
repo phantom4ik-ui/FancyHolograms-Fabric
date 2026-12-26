@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "fancyholograms",
+  "version": "${version}",
+  "name": "FancyHolograms",
+  "description": "Simple, lightweight and fast packet-based hologram mod using Display Entities — complete Fabric 26.3 port of FancyHolograms 2.13.0.",
+  "authors": [
+    "Oliver (Original Paper Plugin)",
+    "phantom4ik-ui (Fabric 26.3 Port)"
+  ],
+  "contact": {
+    "homepage": "https://github.com/phantom4ik-ui/FancyHolograms-Fabric",
+    "sources": "https://github.com/phantom4ik-ui/FancyHolograms-Fabric",
+    "issues": "https://github.com/phantom4ik-ui/FancyHolograms-Fabric/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "assets/fancyholograms/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "de.oliver.fancyholograms.FancyHolograms"
+    ]
+  },
+  "mixins": [
+    "fancyholograms.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
